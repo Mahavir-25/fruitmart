@@ -1,0 +1,22 @@
+<div class="container d-flex justify-content-center align-items-center" style="min-height: 400px;">
+
+    <div id="loginbox" style="padding:30px">
+
+        <h3 class="text-center mb-4">Login</h3>
+
+        <form method="POST" action="{% url 'login' %}" novalidate>
+
+            {% csrf_token %}
+            {{ form.as_p }} 
+
+            <button type="submit" class="btn btn-primary w-100">Login</button> 
+        </form>
+           
+        <a href="#" id="openForgotPopup" data-url="{% url 'forgot' %}">Forgot your Password ?</a>
+        <p class="text-center mt-3 mb-0">
+        Already have an account?
+    <a href="#" id="openSignupPopup" data-url="{% url 'signup' %}">Signup</a>
+</p>
+</div>
+
+</div>
