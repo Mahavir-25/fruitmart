@@ -97,7 +97,7 @@ $(document).on("submit", "#forgotbox form", function (e) {
         }
     });
 });
-// SUBMIT LOGIN FORM (POST VIA AJAX)
+// SUBMIT SIGNUP FORM (POST VIA AJAX)
 $(document).on("submit", "#signupbox form", function (e) {
     e.preventDefault();
     

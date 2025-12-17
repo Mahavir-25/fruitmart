@@ -143,12 +143,8 @@ class ForgotView(FormView):
         # ✅ SET NEW PASSWORD
         user.set_password(new_password)
         user.save()
-
-        # Redirect logic (kept same as your format)
-        if user.is_superuser or user.is_staff:
-            redirect_url = reverse_lazy("dashboard")
-        else:
-            redirect_url = reverse_lazy("index")
+        
+        redirect_url = reverse_lazy("index")
 
         return JsonResponse({
             "success": True,

@@ -33,13 +33,12 @@
                     <div class="text-danger small">{{ form.confirm_password.errors.0 }}</div>
                 {% endif %}
             </div>
-            <button type="submit" class="btn btn-primary w-100">Login</button> 
+            <button type="submit" class="btn btn-primary w-100">Submit</button> 
         </form>
            
-        <a href="#" id="openLoginPopup" data-url="{% url 'forgot' %}">Forgot your Password ?</a>
         <p class="text-center mt-3 mb-0">
-        Already have an account?
-    <a href="#" id="openSignupPopup" data-url="{% url 'signup' %}">Signup</a>
+        back to login page
+    <a href="#" id="openLoginPopup" data-url="{% url 'login' %}">Login</a>
 </p>
 </div>
 
