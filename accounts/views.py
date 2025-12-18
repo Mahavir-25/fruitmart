@@ -15,33 +15,7 @@ from django.shortcuts import render, redirect
 from django.contrib.auth import login
 from django.contrib import messages
 from django.urls import reverse_lazy
-# class AjaxLoginView(View):
-#     def post(self, request):
-#         email = request.POST.get("email")
-#         password = request.POST.get("password")
-
-#         user = authenticate(request, username=email, password=password)
-
-#         if user is not None:
-#             login(request, user)
-
-#             # Store Django message
-#             messages.success(request, "login_success")
-
-#             return JsonResponse({
-#                 "status": "success",
-#                 "message": "login_success"
-#             })
-
-#         messages.error(request, "Invalid email or password. Please try again.")
-
-#         return JsonResponse({
-#             "status": "error",
-#             "message": "Invalid email or password. Please try again."
-#         })
-
-
-
+# Signup view
 class SignupView(FormView):
     template_name = 'accounts/signup.html'
     form_class = SignupForm
@@ -85,7 +59,7 @@ class SignupView(FormView):
             "success": False,
             "html": html
         })
- 
+# Loginview
 class LoginView(FormView):
     template_name = "accounts/login.html"
     form_class = LoginForm
@@ -102,6 +76,10 @@ class LoginView(FormView):
     def form_valid(self, form):
         user = form.cleaned_data.get('user')
         login(self.request, user)
+        messages.success(
+            self.request,
+            "Welcome Back |login successfully|#6610f2|#6610f2|fa-user-check"
+        )
         if user.is_superuser or user.is_staff:
             return JsonResponse({"success": True, "redirect": reverse_lazy("dashboard")})
         else:
@@ -111,11 +89,7 @@ class LoginView(FormView):
         # Return form HTML WITH ERROR MESSAGES
         html = render(self.request, self.template_name, {"form": form}).content.decode("utf-8")
         return JsonResponse({"success": False, "html": html})
-from django.views.generic.edit import FormView
-from django.http import JsonResponse
-from django.shortcuts import render
-from django.urls import reverse_lazy
-
+# Forgot View
 class ForgotView(FormView):
     template_name = "accounts/forgot.html"
     form_class = ForgotForm
@@ -162,7 +136,7 @@ class ForgotView(FormView):
             "success": False,
             "html": html
         })
-
+# Logout View
 class LogoutView(View):
     def get(self, request):
         logout(request)
