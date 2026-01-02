@@ -132,7 +132,6 @@ class ForgotForm(forms.Form):
         password = cleaned_data.get("password")
         confirm_password = cleaned_data.get("confirm_password")
 
-        # 1️⃣ Email validation
         if not email:
             self.add_error("email", "Email is required")
             return cleaned_data
