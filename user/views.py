@@ -3,10 +3,7 @@ from django.views.generic import TemplateView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from accounts.models import Customer
 
-# Create your views here.
-class IndexView(LoginRequiredMixin,TemplateView):
-    template_name ="user/index.html"
-    login_url="/"
+
     
 class UserManagementView(LoginRequiredMixin,TemplateView):
     template_name="user/user_management.html"
