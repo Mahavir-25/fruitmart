@@ -11,33 +11,44 @@
         <div>
             <h5 class="card-title fw-semibold mb-0">Products Management</h5>
             <small class="text-muted">Manage Products and their details</small>
+            
         </div>
 
-       
+       <button><a>+ add product</a></button>
         </div>
 
 
 
-        {% if customer_list %}
+        {% if product_list %}
         <div class="table-responsive">
           <table id="myTable" class="table table-bordered table-hover align-middle">
             <thead>
               <tr>
                 <th>ID</th>
-                <th>Productname</th>
-                <th>Full Name</th>
-                <th>Email</th>
-                <th>Phone Number</th>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Discription</th>
+                <th>Price</th>
               </tr>
             </thead>
             <tbody>
-              {% for user in customer_list %}
+              {% for product in product_list %}
               <tr>
                 <td>{{ forloop.counter }}</td>
-                <td>{{ user.username }}</td>
-                <td>{{ user.first_name|default:"-" }} {{ user.last_name }}</td>
-                <td>{{ user.email }}</td>
-                <td>{{ user.phone_number|default:"-" }}</td>
+           
+                <td>
+                  {% if product.images.all %}
+                    {% for img in product.images.all|slice:":1" %}
+                      <img src="{{ img.product_image.url }}" width="80">
+                    {% endfor %}
+                  {% else %}
+                    No Image
+                  {% endif %}
+                </td>
+                <td>{{ product.name}}</td>
+                <td>{{ product.discription}}</td>
+                <td>{{ product.price|default:"-" }}</td>
+
               </tr>
               {% endfor %}
             </tbody>

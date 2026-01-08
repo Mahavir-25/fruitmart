@@ -14,6 +14,7 @@ class Product_image(models.Model):
     product_id=models.ForeignKey(
         Product,
         on_delete=models.CASCADE,
+        related_name="images",  
         blank=True,
         null=True
     )
@@ -23,3 +24,4 @@ class Product_image(models.Model):
         blank=True,
         null=True
     )
+        
